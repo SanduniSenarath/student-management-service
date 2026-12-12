@@ -27,7 +27,8 @@ FROM eclipse-temurin:17-jre-alpine
 # Update Alpine packages to include security patches
 RUN apk update && \
     apk upgrade --no-cache && \
-    rm -rf /var/cache/apk/*
+    echo "===== UPDATED PACKAGE VERSIONS =====" && \
+    apk info -v busybox openssl libcrypto3 libssl3 sqlite-libs
 
 
 # Create non-root user and certificate directory
