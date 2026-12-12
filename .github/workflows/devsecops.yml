@@ -42,7 +42,7 @@ jobs:
       - name: Build and unit test
         run: mvn -B clean verify
 
-      # 4. SonarCloud code quality and security analysis
+      # 4. SonarCloud analysis
       - name: SonarCloud analysis
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -54,13 +54,13 @@ jobs:
           -Dsonar.qualitygate.wait=true
           -Dsonar.qualitygate.timeout=300
 
-      # 5. Build Docker image using a fresh base image
+      # 5. Build Docker image
       - name: Build Docker image
         run: |
           docker build --pull --no-cache \
             -t "$IMAGE_NAME:${{ github.sha }}" .
 
-      # 6. Scan Docker image for vulnerabilities
+      # 6. Trivy vulnerability scan
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -73,7 +73,7 @@ jobs:
           scanners: vuln
           version: v0.77.0
 
-      # 7. Display package versions for troubleshooting
+      # 7. Check Alpine package versions
       - name: Check Alpine package versions
         if: always()
         run: |
@@ -84,18 +84,23 @@ jobs:
             || true
 
       # 8. Configure AWS credentials using OIDC
-      - name: Configure AWS credentials (OIDC)
+      - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: arn:aws:iam::988067789831:role/managed/AccountFullAccessRole
+          aws-region: ap-southeast-2
+          audience: sts.amazonaws.com
 
-      # 9. Login to Amazon ECR
+      # 9. Verify AWS identity
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      # 10. Login to Amazon ECR
       - name: Login to Amazon ECR
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      # 10. Push Docker image to Amazon ECR
+      # 11. Tag and push Docker image
       - name: Tag and push image
         run: |
           REMOTE="${{ steps.ecr.outputs.registry }}/${ECR_REPOSITORY}:${{ github.sha }}"
