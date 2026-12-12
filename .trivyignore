@@ -1,5 +1,12 @@
-# Spring Framework 6.2.x: fix is Enterprise-only; OSS fix is in 7.0.9 (Spring Boot 4.x).
-# Not applicable: REST-only service, no XsltView, no SSE view fragments.
-# Revisit when upgrading to Spring Boot 4.x.
+
+# CVE-2026-47884
+# REST API-only service.
+# XsltView is not used and no broad view-rendering mapping exists.
+
 CVE-2026-47884
+
+# CVE-2026-47890
+# REST API-only service.
+# No SSE endpoints using view fragments.
+
 CVE-2026-47890
