@@ -29,6 +29,7 @@ RUN apk update && \
     apk upgrade --no-cache && \
     rm -rf /var/cache/apk/*
 
+
 # Create non-root user and certificate directory
 RUN addgroup -S -g 10001 app && \
     adduser -S -u 10001 -G app -H -s /sbin/nologin app && \
