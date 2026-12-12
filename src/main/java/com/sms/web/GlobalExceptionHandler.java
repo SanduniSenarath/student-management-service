@@ -1,7 +1,7 @@
-package com.example.sms.web;
+package com.sms.web;
 
-import com.example.sms.exception.DuplicateStudentException;
-import com.example.sms.exception.StudentNotFoundException;
+import com.sms.exception.DuplicateStudentException;
+import com.sms.exception.StudentNotFoundException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;

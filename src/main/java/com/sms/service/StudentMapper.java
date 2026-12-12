@@ -1,7 +1,12 @@
-package com.example.sms.service;
+package com.sms.service;
 
 import com.example.sms.dto.*;
 import com.example.sms.model.*;
+import com.sms.dto.AcademicDetailsDto;
+import com.sms.dto.StudentDto;
+import com.sms.model.AcademicAdvisor;
+import com.sms.model.AuditMetadata;
+import com.sms.model.Student;
 
 import java.time.Instant;
 

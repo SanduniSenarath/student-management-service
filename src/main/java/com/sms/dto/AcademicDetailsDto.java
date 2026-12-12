@@ -1,6 +1,6 @@
-package com.example.sms.dto;
+package com.sms.dto;
 
-import com.example.sms.model.StudentStatus;
+import com.sms.model.StudentStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;

@@ -1,7 +1,9 @@
-package com.example.sms;
+package com.sms;
 
 import com.example.sms.dto.*;
-import com.example.sms.model.StudentStatus;
+import com.sms.dto.AcademicDetailsDto;
+import com.sms.dto.StudentDto;
+import com.sms.model.StudentStatus;
 import java.time.LocalDate;
 
 public final class TestData {

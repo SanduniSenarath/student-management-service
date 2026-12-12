@@ -1,4 +1,4 @@
-package com.example.sms.web;
+package com.sms.web;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -8,11 +8,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.example.sms.TestData;
-import com.example.sms.dto.StudentDto;
+import com.sms.TestData;
+import com.sms.dto.StudentDto;
 import com.example.sms.dto.PersonalInformationDto;
-import com.example.sms.exception.StudentNotFoundException;
-import com.example.sms.service.StudentService;
+import com.sms.exception.StudentNotFoundException;
+import com.sms.service.StudentService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

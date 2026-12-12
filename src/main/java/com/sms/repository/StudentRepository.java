@@ -1,6 +1,6 @@
-package com.example.sms.repository;
+package com.sms.repository;
 
-import com.example.sms.model.Student;
+import com.sms.model.Student;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 

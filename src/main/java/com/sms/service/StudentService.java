@@ -1,10 +1,10 @@
-package com.example.sms.service;
+package com.sms.service;
 
-import com.example.sms.dto.StudentDto;
-import com.example.sms.exception.DuplicateStudentException;
-import com.example.sms.exception.StudentNotFoundException;
-import com.example.sms.model.Student;
-import com.example.sms.repository.StudentRepository;
+import com.sms.dto.StudentDto;
+import com.sms.exception.DuplicateStudentException;
+import com.sms.exception.StudentNotFoundException;
+import com.sms.model.Student;
+import com.sms.repository.StudentRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;

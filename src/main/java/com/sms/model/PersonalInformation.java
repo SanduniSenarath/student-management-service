@@ -1,4 +1,4 @@
-package com.example.sms.model;
+package com.sms.model;
 
 import jakarta.persistence.Embeddable;
 import java.time.LocalDate;

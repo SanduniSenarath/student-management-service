@@ -1,4 +1,4 @@
-package com.example.sms.service;
+package com.sms.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -7,12 +7,12 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.example.sms.TestData;
-import com.example.sms.dto.StudentDto;
-import com.example.sms.exception.DuplicateStudentException;
-import com.example.sms.exception.StudentNotFoundException;
-import com.example.sms.model.Student;
-import com.example.sms.repository.StudentRepository;
+import com.sms.TestData;
+import com.sms.dto.StudentDto;
+import com.sms.exception.DuplicateStudentException;
+import com.sms.exception.StudentNotFoundException;
+import com.sms.model.Student;
+import com.sms.repository.StudentRepository;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

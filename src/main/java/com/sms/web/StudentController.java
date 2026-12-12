@@ -1,7 +1,7 @@
-package com.example.sms.web;
+package com.sms.web;
 
-import com.example.sms.dto.StudentDto;
-import com.example.sms.service.StudentService;
+import com.sms.dto.StudentDto;
+import com.sms.service.StudentService;
 import jakarta.validation.Valid;
 import java.net.URI;
 import org.springframework.data.domain.Page;

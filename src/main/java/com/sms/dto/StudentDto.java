@@ -1,4 +1,4 @@
-package com.example.sms.dto;
+package com.sms.dto;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
